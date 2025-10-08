@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deu Ruim nos 90/2000! 🍬🍹</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Comic Neue', cursive;
+    background: linear-gradient(135deg, #f8c8dc, #a3c4f3, #fff3b0);
+    background-size: 600% 600%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+  }
+
+  @keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-top: 20px;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+  }
+
+  #carta-container {
+    margin-top: 40px;
+    width: 320px;
+    height: 450px;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+  }
+
+  #carta-container:hover {
+    transform: scale(1.05);
+  }
+
+  #sortear-btn, #reiniciar-btn {
+    margin-top: 30px;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Comic Neue', cursive;
+    color: #fff;
+    text-shadow: 1px 1px #000;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #sortear-btn {
+    background: #ff6f61;
+    margin-right: 20px;
+  }
+
+  #sortear-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  }
+
+  #reiniciar-btn {
+    background: #6b5b95;
+  }
+
+  #reiniciar-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  }
+
+  .icon {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100%{transform: translateY(0);}
+    50%{transform: translateY(-10px);}
+  }
+
+</style>
+</head>
+<body>
+
+<h1>💿 Deu Ruim nos 90/2000! 🍬🍹</h1>
+
+<div id="carta-container">
+  Clique em "Sortear Carta" para começar!
+  <!-- ícones flutuantes -->
+  <div class="icon" style="top:10px; left:20px;">💿</div>
+  <div class="icon" style="top:50px; left:250px;">📼</div>
+  <div class="icon" style="top:350px; left:50px;">🍭</div>
+  <div class="icon" style="top:380px; left:250px;">🍹</div>
+</div>
+
+<div>
+  <button id="sortear-btn">🎴 Sortear Carta</button>
+  <button id="reiniciar-btn">🔄 Reiniciar Baralho</button>
+</div>
+
+<script>
+const cartas = [
+  {categoria: "💿 Desafio", texto: "Dance o refrão de Ragatanga com coreografia completa!"},
+  {categoria: "💿 Desafio", texto: "Imitar o Faustão dizendo 'Ô louco, meu!'"},
+  {categoria: "💿 Desafio", texto: "Fale três programas infantis dos anos 90."},
+  {categoria: "📺 Vergonha", texto: "Já teve nome brega no MSN? Diga qual!"},
+  {categoria: "📺 Vergonha", texto: "Confesse qual era seu crush famoso dos anos 2000."},
+  {categoria: "📞 Nostalgia", texto: "Diga 3 brinquedos dos anos 90."},
+  {categoria: "📞 Nostalgia", texto: "Fale o nome de 3 bandas ou cantores dessa época."},
+  {categoria: "🍭 Doce", texto: "Escolha alguém pra cumprir seu desafio."},
+  {categoria: "🍹 Bebida", texto: "Beba se já usou gel colorido, tiara de glitter ou calça cargo."},
+  {categoria: "💣 Surpresa", texto: "Todos cantam juntos o refrão de 'Mamonas Assassinas'. Quem errar bebe."},
+  // ...adicione todas as 100 cartas aqui
+];
+
+let cartasRestantes = [...cartas];
+
+function sortearCarta() {
+  if(cartasRestantes.length === 0){
+    document.getElementById("carta-container").innerText = "🎉 Baralho esgotado! Clique em Reiniciar para jogar novamente.";
+    return;
+  }
+  const index = Math.floor(Math.random() * cartasRestantes.length);
+  const carta = cartasRestantes[index];
+  cartasRestantes.splice(index, 1); // remove para não repetir
+  const container = document.getElementById("carta-container");
+  container.innerHTML = `<h2>${carta.categoria}</h2><p>${carta.texto}</p>`;
+  // muda cor de fundo de acordo com categoria
+  switch(carta.categoria){
+    case "💿 Desafio": container.style.background = "#ff7eb9"; break;
+    case "📺 Vergonha": container.style.background = "#9b59b6"; break;
+    case "📞 Nostalgia": container.style.background = "#5dade2"; break;
+    case "🍭 Doce": container.style.background = "#f7dc6f"; break;
+    case "🍹 Bebida": container.style.background = "#ff6f61"; break;
+    case "💣 Surpresa": container.style.background = "#1c1c1c"; break;
+    default: container.style.background = "#777"; break;
+  }
+}
+
+function reiniciarBaralho(){
+  cartasRestantes = [...cartas];
+  document.getElementById("carta-container").innerText = "Clique em 'Sortear Carta' para começar!";
+}
+
+document.getElementById("sortear-btn").addEventListener("click", sortearCarta);
+document.getElementById("reiniciar-btn").addEventListener("click", reiniciarBaralho);
+</script>
+
+</body>
+</html>
